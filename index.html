@@ -1,0 +1,1226 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escala Mensal — TurnoBar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006A61',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#95002A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE123C',
+        'light-on-primary-container': '#FFD0D2',
+        'light-secondary': '#006781',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8FDFFF',
+        'light-on-secondary-container': '#00647D',
+        'light-tertiary': '#00524B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006C63',
+        'light-on-tertiary-container': '#97EADE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#1F1B17',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#E2D8D2',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FCF2EB',
+        'light-surface-container': '#F6ECE6',
+        'light-surface-container-high': '#F0E6E0',
+        'light-surface-container-highest': '#EAE1DA',
+        'light-on-surface': '#1F1B17',
+        'light-surface-variant': '#FFDADB',
+        'light-on-surface-variant': '#5B4041',
+        'light-outline': '#8F6F70',
+        'light-outline-variant': '#E3BDBF',
+        'light-inverse-surface': '#342F2B',
+        'light-inverse-on-surface': '#F9EFE8',
+        'light-inverse-primary': '#FFB2B7',
+        'dark-primary': '#FFB2B7',
+        'dark-on-primary': '#67001B',
+        'dark-primary-container': '#BE123C',
+        'dark-on-primary-container': '#FFD0D2',
+        'dark-secondary': '#81D1F0',
+        'dark-on-secondary': '#003544',
+        'dark-secondary-container': '#006F8A',
+        'dark-on-secondary-container': '#BEEBFF',
+        'dark-tertiary': '#82D5CA',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#006C63',
+        'dark-on-tertiary-container': '#97EADE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17130F',
+        'dark-on-background': '#EAE1DA',
+        'dark-surface': '#17130F',
+        'dark-surface-dim': '#17130F',
+        'dark-surface-bright': '#3E3834',
+        'dark-surface-container-lowest': '#110D0A',
+        'dark-surface-container-low': '#1F1B17',
+        'dark-surface-container': '#231F1B',
+        'dark-surface-container-high': '#2E2925',
+        'dark-surface-container-highest': '#393430',
+        'dark-on-surface': '#EAE1DA',
+        'dark-surface-variant': '#5B4041',
+        'dark-on-surface-variant': '#E3BDBF',
+        'dark-outline': '#AA888A',
+        'dark-outline-variant': '#5B4041',
+        'dark-inverse-surface': '#EAE1DA',
+        'dark-inverse-on-surface': '#342F2B',
+        'dark-inverse-primary': '#BB0F3A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .drop-active {
+      outline: 2px dashed #FFB2B7;
+      outline-offset: -2px;
+      background-color: #2E2925;
+    }
+    dialog::backdrop {
+      background-color: rgba(17, 13, 10, 0.72);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col max-w-[1440px] mx-auto px-page-margin pt-gutter-lg pb-24 gap-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Cabeçalho Superior -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-dark-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded-md bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_bar</span>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Manager 0.1</h1>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Turno único: 18h – 02h</span>
+          </div>
+          <p class="text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Arraste um funcionário para o dia, ajuste as horas individualmente (1h, 2h, 3h...) e registre as reservas diárias.</p>
+        </div>
+      </div>
+
+      <!-- Controles de Mês, Horas e Ações -->
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <!-- Seletor de Mês -->
+        <div class="inline-flex items-center gap-gutter-xs bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-xs">
+          <button id="prev-month-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mês anterior" class="inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+          </button>
+          <span id="current-month-label" class="px-gutter-sm font-headline text-title-md text-dark-on-surface min-w-36 text-center" data-design-text-token="title-md">Dezembro 2026</span>
+          <button id="next-month-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Próximo mês" class="inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- Seletor de Horas Padrão ao Arrastar (1h a 24h) -->
+        <div class="inline-flex items-center gap-gutter-xs bg-dark-surface-container-low border border-dark-outline-variant rounded px-gutter-sm py-gutter-xs">
+          <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">schedule</span>
+          <label for="hours-preset" class="text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Horas:</label>
+          <select id="hours-preset" class="bg-dark-surface-container-low border-0 py-0.5 pl-1 pr-6 font-mono text-label-md text-dark-on-surface focus:ring-0">
+            <option value="1">1h</option>
+            <option value="2">2h</option>
+            <option value="3">3h</option>
+            <option value="4">4h (meio turno)</option>
+            <option value="5">5h</option>
+            <option value="6">6h (reforço)</option>
+            <option value="7">7h</option>
+            <option value="8" selected="">8h (18h–02h)</option>
+            <option value="9">9h</option>
+            <option value="10">10h (abertura+fecha)</option>
+            <option value="11">11h</option>
+            <option value="12">12h</option>
+            <option value="13">13h</option>
+            <option value="14">14h</option>
+            <option value="15">15h</option>
+            <option value="16">16h</option>
+            <option value="17">17h</option>
+            <option value="18">18h</option>
+            <option value="19">19h</option>
+            <option value="20">20h</option>
+            <option value="21">21h</option>
+            <option value="22">22h</option>
+            <option value="23">23h</option>
+            <option value="24">24h</option>
+          </select>
+        </div>
+
+        <button id="copy-week-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+          <span data-design-text-token="label-lg">Replicar semana</span>
+        </button>
+
+        <button id="open-add-staff-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg">Novo funcionário</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dock Horizontal de Funcionários Arrastáveis -->
+    <section aria-label="Equipe disponível para escala" class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs" id="roster-filters">
+          <button type="button" data-filter="todos" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Todos</span>
+          </button>
+          <button type="button" data-filter="fixo" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Fixos</span>
+          </button>
+          <button type="button" data-filter="extra" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Extras / Freela</span>
+          </button>
+          <button type="button" data-filter="Barman" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Barman</span>
+          </button>
+          <button type="button" data-filter="Garçom" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Garçom</span>
+          </button>
+          <button type="button" data-filter="Caixa" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+            <span data-design-text-token="label-md">Caixa / Apoio</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md text-body-sm text-dark-on-surface-variant">
+          <span class="inline-flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-dark-primary inline-block"></span>
+            <span data-design-text-token="body-sm">Fixo</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-dark-secondary inline-block"></span>
+            <span data-design-text-token="body-sm">Extra / Freela</span>
+          </span>
+          <span id="selected-staff-hint" class="hidden px-gutter-sm py-0.5 rounded-full bg-dark-surface-variant text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">
+            Clique em um dia para escalar
+          </span>
+        </div>
+      </div>
+
+      <!-- Lista Horizontal de Fichas Arrastáveis -->
+      <div id="staff-dock" class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs"></div>
+    </section>
+
+    <!-- Grade Mensal Completa (7 Colunas) -->
+    <main class="flex flex-col gap-gutter-xs">
+      <!-- Cabeçalho dos Dias da Semana -->
+      <div class="grid grid-cols-7 gap-gutter-sm px-gutter-xs">
+        <div class="text-label-md text-dark-on-surface-variant uppercase py-gutter-xs" data-design-text-token="label-md">Domingo</div>
+        <div class="text-label-md text-dark-on-surface-variant uppercase py-gutter-xs" data-design-text-token="label-md">Segunda</div>
+        <div class="text-label-md text-dark-on-surface-variant uppercase py-gutter-xs" data-design-text-token="label-md">Terça</div>
+        <div class="text-label-md text-dark-on-surface-variant uppercase py-gutter-xs" data-design-text-token="label-md">Quarta</div>
+        <div class="text-label-md text-dark-on-surface-variant uppercase py-gutter-xs" data-design-text-token="label-md">Quinta</div>
+        <div class="text-label-md text-dark-primary uppercase py-gutter-xs" data-design-text-token="label-md">Sexta · Pico</div>
+        <div class="text-label-md text-dark-primary uppercase py-gutter-xs" data-design-text-token="label-md">Sábado · Pico</div>
+      </div>
+
+      <!-- Células do Mês Inteiro -->
+      <div id="calendar-grid" class="grid grid-cols-7 gap-gutter-sm items-stretch"></div>
+    </main>
+
+    <!-- Rodapé de Resumo Operacional -->
+    <footer class="mt-auto pt-gutter-md border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <div class="flex items-baseline gap-gutter-xs">
+          <span id="stat-total-hours" class="font-mono text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">260h</span>
+          <span class="text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">escaladas no mês</span>
+        </div>
+        <div class="flex items-baseline gap-gutter-xs">
+          <span id="stat-total-reservations" class="font-mono text-headline-md text-dark-secondary tabular-nums" data-design-text-token="headline-md">353</span>
+          <span class="text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">reservas no mês</span>
+        </div>
+        <div class="flex items-baseline gap-gutter-xs">
+          <span id="stat-covered-days" class="font-mono text-headline-md text-dark-tertiary tabular-nums" data-design-text-token="headline-md">7</span>
+          <span class="text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">dias cobertos</span>
+        </div>
+        <div class="flex items-baseline gap-gutter-xs">
+          <span id="stat-open-days" class="font-mono text-headline-md text-dark-primary tabular-nums" data-design-text-token="headline-md">24</span>
+          <span class="text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">dias precisando de reforço</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <input id="import-backup-input" type="file" accept=".json,application/json" hidden="">
+        <button id="export-backup-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+          <span data-design-text-token="label-md">Exportar backup</span>
+        </button>
+        <button id="import-backup-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
+          <span data-design-text-token="label-md">Importar backup</span>
+        </button>
+        <button id="clear-month-btn" type="button" class="px-gutter-md py-gutter-xs rounded text-dark-error hover:bg-dark-error-container hover:text-dark-on-error-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Limpar mês</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div id="toast" hidden="" class="fixed bottom-6 right-6 z-50 px-gutter-md py-gutter-sm rounded-md bg-dark-inverse-surface text-dark-inverse-on-surface shadow-lg flex items-center gap-gutter-sm font-label text-label-md">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-md">Turno atualizado</span>
+  </div>
+
+  <!-- Modal: Reservas do Dia -->
+  <dialog id="reservations-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-res-title" aria-describedby="modal-res-desc" class="rounded-lg bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant p-gutter-lg shadow-xl max-w-sm w-full">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="modal-res-title" class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Reservas do dia</h2>
+        <p id="modal-res-desc" class="text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Informe o número de reservas para dimensionar a equipe.</p>
+      </div>
+      <button id="close-res-btn" type="button" aria-label="Fechar janela" class="inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="reservations-form" class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-center gap-gutter-sm">
+        <button id="res-minus-btn" type="button" aria-label="Diminuir 1 reserva" class="w-10 h-10 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-headline text-title-lg hover:border-dark-primary">-</button>
+        <input id="res-count-input" type="number" min="0" max="500" required="" class="w-24 text-center font-mono text-headline-md rounded border border-dark-outline-variant bg-dark-surface-container-lowest text-dark-on-surface py-gutter-xs focus:border-dark-primary focus:ring-dark-primary tabular-nums">
+        <button id="res-plus-btn" type="button" aria-label="Aumentar 1 reserva" class="w-10 h-10 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-headline text-title-lg hover:border-dark-primary">+</button>
+      </div>
+
+      <div class="flex items-center justify-center gap-gutter-xs">
+        <button type="button" data-res-preset="10" class="res-preset-btn px-gutter-sm py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-mono text-label-md hover:text-dark-on-surface">10</button>
+        <button type="button" data-res-preset="20" class="res-preset-btn px-gutter-sm py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-mono text-label-md hover:text-dark-on-surface">20</button>
+        <button type="button" data-res-preset="30" class="res-preset-btn px-gutter-sm py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-mono text-label-md hover:text-dark-on-surface">30</button>
+        <button type="button" data-res-preset="45" class="res-preset-btn px-gutter-sm py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant font-mono text-label-md hover:text-dark-on-surface">45</button>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button id="cancel-res-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-high">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90">
+          <span data-design-text-token="label-lg">Salvar reservas</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Modal: Novo Funcionário / Extra -->
+  <dialog id="add-staff-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-add-staff-title" aria-describedby="modal-add-staff-desc" class="rounded-lg bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant p-gutter-lg shadow-xl max-w-md w-full">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="modal-add-staff-title" class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Novo funcionário</h2>
+        <p id="modal-add-staff-desc" class="text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Cadastre um fixo ou extra para arrastar direto no calendário.</p>
+      </div>
+      <button id="close-add-staff-btn" type="button" aria-label="Fechar janela" class="inline-flex items-center justify-center w-8 h-8 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="add-staff-form" class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="staff-name-input" class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Nome curto (para a ficha)</label>
+        <input id="staff-name-input" type="text" required="" placeholder="Ex: Camila R." class="rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-sm py-gutter-sm text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-dark-primary">
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="staff-role-input" class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Função</label>
+          <select id="staff-role-input" class="rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-sm py-gutter-sm text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-dark-primary">
+            <option value="Barman">Barman</option>
+            <option value="Garçom">Garçom</option>
+            <option value="Caixa">Caixa</option>
+            <option value="Apoio">Apoio</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="staff-type-input" class="font-label text-label-md text-dark-on-surface" data-design-text-token="label-md">Vínculo</label>
+          <select id="staff-type-input" class="rounded border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-sm py-gutter-sm text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-dark-primary">
+            <option value="extra">Extra / Freela</option>
+            <option value="fixo">Fixo</option>
+          </select>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button id="cancel-add-staff-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-high">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90">
+          <span data-design-text-token="label-lg">Adicionar à equipe</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Modal Alerta: Limpar Mês -->
+  <dialog id="clear-month-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="modal-clear-title" aria-describedby="modal-clear-body" class="rounded-lg bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant p-gutter-lg shadow-xl max-w-sm w-full">
+    <header class="mb-gutter-sm">
+      <h2 id="modal-clear-title" class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Limpar escala do mês?</h2>
+    </header>
+    <div id="modal-clear-body" class="mb-gutter-lg">
+      <p class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Todos os turnos alocados neste mês serão removidos. A lista de funcionários continua salva.</p>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm">
+      <button id="cancel-clear-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-high">
+        <span data-design-text-token="label-lg">Cancelar</span>
+      </button>
+      <button id="confirm-clear-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-dark-error text-dark-on-error font-label text-label-lg hover:opacity-90">
+        <span data-design-text-token="label-lg">Limpar mês</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const MONTHS_PT = [
+        'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+        'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+      ];
+      const MIN_HOURS = 1;
+      const MAX_HOURS = 24;
+
+      const STORAGE_KEYS = {
+        staff: 'turnobar_staff_v1',
+        schedule: 'turnobar_schedule_v1',
+        reservations: 'turnobar_reservations_v1',
+        hoursPreset: 'turnobar_hours_preset_v1'
+      };
+
+      const DEFAULT_STAFF_LIST = [
+        { id: 's1', name: 'Lucas M.', role: 'Barman', type: 'fixo' },
+        { id: 's2', name: 'Carla S.', role: 'Barman', type: 'fixo' },
+        { id: 's3', name: 'Rafael T.', role: 'Garçom', type: 'fixo' },
+        { id: 's4', name: 'Bia O.', role: 'Garçom', type: 'fixo' },
+        { id: 's5', name: 'Thiago P.', role: 'Caixa', type: 'fixo' },
+        { id: 's6', name: 'Amanda R.', role: 'Barman', type: 'extra' },
+        { id: 's7', name: 'Bruno K.', role: 'Garçom', type: 'extra' },
+        { id: 's8', name: 'Júlia V.', role: 'Garçom', type: 'extra' },
+        { id: 's9', name: 'Diego F.', role: 'Apoio', type: 'extra' },
+        { id: 's10', name: 'Mari N.', role: 'Caixa', type: 'extra' }
+      ];
+
+      // Escala inicial para o turno único 18h-02h com horas por pessoa
+      const DEFAULT_SCHEDULE = {
+        '2026-12-01': [
+          { staffId: 's1', hours: 8 },
+          { staffId: 's3', hours: 8 },
+          { staffId: 's5', hours: 6 }
+        ],
+        '2026-12-02': [
+          { staffId: 's2', hours: 8 },
+          { staffId: 's4', hours: 8 },
+          { staffId: 's5', hours: 6 }
+        ],
+        '2026-12-04': [
+          { staffId: 's1', hours: 8 },
+          { staffId: 's2', hours: 8 },
+          { staffId: 's3', hours: 8 },
+          { staffId: 's7', hours: 6 }
+        ],
+        '2026-12-05': [
+          { staffId: 's1', hours: 8 },
+          { staffId: 's6', hours: 8 },
+          { staffId: 's4', hours: 8 },
+          { staffId: 's8', hours: 6 },
+          { staffId: 's10', hours: 8 }
+        ],
+        '2026-12-11': [
+          { staffId: 's1', hours: 8 },
+          { staffId: 's3', hours: 8 },
+          { staffId: 's6', hours: 6 },
+          { staffId: 's7', hours: 6 }
+        ],
+        '2026-12-12': [
+          { staffId: 's2', hours: 8 },
+          { staffId: 's6', hours: 8 },
+          { staffId: 's4', hours: 8 },
+          { staffId: 's8', hours: 6 }
+        ],
+        '2026-12-16': [
+          { staffId: 's1', hours: 8 },
+          { staffId: 's3', hours: 8 },
+          { staffId: 's5', hours: 6 }
+        ],
+        '2026-12-17': [
+          { staffId: 's2', hours: 8 },
+          { staffId: 's4', hours: 8 }
+        ],
+        '2026-12-18': [
+          { staffId: 's1', hours: 8 },
+          { staffId: 's6', hours: 6 }
+        ],
+        '2026-12-19': [
+          { staffId: 's2', hours: 8 },
+          { staffId: 's7', hours: 8 },
+          { staffId: 's10', hours: 8 }
+        ],
+        '2026-12-26': [
+          { staffId: 's1', hours: 8 },
+          { staffId: 's8', hours: 6 }
+        ]
+      };
+
+      // Número de reservas por dia
+      const DEFAULT_RESERVATIONS = {
+        '2026-12-01': 12,
+        '2026-12-02': 14,
+        '2026-12-04': 28,
+        '2026-12-05': 36,
+        '2026-12-11': 26,
+        '2026-12-12': 34,
+        '2026-12-16': 18,
+        '2026-12-17': 16,
+        '2026-12-18': 32,
+        '2026-12-19': 40,
+        '2026-12-24': 22,
+        '2026-12-26': 30,
+        '2026-12-31': 45
+      };
+
+      function cloneData(data) {
+        return JSON.parse(JSON.stringify(data));
+      }
+
+      function isPlainObject(value) {
+        return value !== null && typeof value === 'object' && !Array.isArray(value);
+      }
+
+      function loadArrayFromStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw === null) return cloneData(fallback);
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : cloneData(fallback);
+        } catch (err) {
+          console.warn('Erro ao carregar lista do localStorage:', key, err);
+          return cloneData(fallback);
+        }
+      }
+
+      function loadObjectFromStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw === null) return cloneData(fallback);
+          const parsed = JSON.parse(raw);
+          return isPlainObject(parsed) ? parsed : cloneData(fallback);
+        } catch (err) {
+          console.warn('Erro ao carregar dados do localStorage:', key, err);
+          return cloneData(fallback);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.staff, JSON.stringify(staffList));
+          localStorage.setItem(STORAGE_KEYS.schedule, JSON.stringify(schedule));
+          localStorage.setItem(STORAGE_KEYS.reservations, JSON.stringify(reservations));
+        } catch (err) {
+          console.warn('Erro ao salvar dados no localStorage:', err);
+        }
+      }
+
+      let currentYear = 2026;
+      let currentMonth = 11; // 0-indexed: 11 = Dezembro
+      let activeFilter = 'todos';
+      let selectedStaffId = null;
+      let editingResDateKey = null;
+
+      let staffList = loadArrayFromStorage(STORAGE_KEYS.staff, DEFAULT_STAFF_LIST);
+      let schedule = loadObjectFromStorage(STORAGE_KEYS.schedule, DEFAULT_SCHEDULE);
+      let reservations = loadObjectFromStorage(STORAGE_KEYS.reservations, DEFAULT_RESERVATIONS);
+
+      // Persiste o estado inicial caso seja a primeira abertura do aplicativo
+      saveState();
+
+      const staffDockEl = document.getElementById('staff-dock');
+      const calendarGridEl = document.getElementById('calendar-grid');
+      const monthLabelEl = document.getElementById('current-month-label');
+      const hoursPresetEl = document.getElementById('hours-preset');
+      const selectedHintEl = document.getElementById('selected-staff-hint');
+      const toastEl = document.getElementById('toast');
+      const toastMsgEl = document.getElementById('toast-message');
+      const resDialog = document.getElementById('reservations-dialog');
+      const resCountInput = document.getElementById('res-count-input');
+      let toastTimer = null;
+
+      // Restaura e salva a preferência padrão de horas
+      try {
+        const savedHoursPreset = localStorage.getItem(STORAGE_KEYS.hoursPreset);
+        if (savedHoursPreset && Array.from(hoursPresetEl.options).some((opt) => opt.value === savedHoursPreset)) {
+          hoursPresetEl.value = savedHoursPreset;
+        }
+      } catch (err) {
+        console.warn('Erro ao carregar preferência de horas:', err);
+      }
+
+      hoursPresetEl.addEventListener('change', () => {
+        try {
+          localStorage.setItem(STORAGE_KEYS.hoursPreset, hoursPresetEl.value);
+        } catch (err) {
+          console.warn('Erro ao salvar preferência de horas:', err);
+        }
+      });
+
+      function showToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.hidden = true;
+        }, 2200);
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function getDateKey(year, month, day) {
+        return `${year}-${pad2(month + 1)}-${pad2(day)}`;
+      }
+
+      function getMonthlyStaffHours(staffId) {
+        const prefix = `${currentYear}-${pad2(currentMonth + 1)}-`;
+        let hours = 0;
+        Object.keys(schedule).forEach((key) => {
+          if (key.startsWith(prefix)) {
+            schedule[key].forEach((entry) => {
+              if (entry.staffId === staffId) hours += entry.hours;
+            });
+          }
+        });
+        return hours;
+      }
+
+      function renderStaffDock() {
+        staffDockEl.innerHTML = '';
+        const filtered = staffList.filter((s) => {
+          if (activeFilter === 'todos') return true;
+          if (activeFilter === 'fixo' || activeFilter === 'extra') return s.type === activeFilter;
+          if (activeFilter === 'Caixa') return s.role === 'Caixa' || s.role === 'Apoio';
+          return s.role === activeFilter;
+        });
+
+        filtered.forEach((person) => {
+          const totalHours = getMonthlyStaffHours(person.id);
+          const isSelected = selectedStaffId === person.id;
+          const dotColor = person.type === 'fixo' ? 'bg-dark-primary' : 'bg-dark-secondary';
+          const borderStyle = isSelected
+            ? 'border-dark-primary bg-dark-surface-container-high ring-2 ring-dark-primary'
+            : 'border-dark-outline-variant bg-dark-surface-container hover:border-dark-primary hover:bg-dark-surface-container-high';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.draggable = true;
+          btn.setAttribute('data-component-id', 'chip-action');
+          btn.setAttribute('data-component-type', 'chip');
+          btn.setAttribute('data-component-variant', 'action');
+          btn.setAttribute('data-staff-id', person.id);
+          btn.className = `inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full border shadow-sm cursor-grab active:cursor-grabbing font-label text-label-md text-dark-on-surface transition-colors duration-state-change ease-state-change ${borderStyle}`;
+
+          btn.innerHTML = `
+            <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">drag_indicator</span>
+            <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
+            <span data-design-text-token="label-md">${person.name}</span>
+            <span class="px-gutter-xs py-0.5 rounded-full bg-dark-surface-container-highest text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">${person.role}</span>
+            <span class="font-mono text-label-md text-dark-on-surface-variant tabular-nums" title="Total de horas no mês">${totalHours}h</span>
+          `;
+
+          btn.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', person.id);
+            e.dataTransfer.effectAllowed = 'copy';
+          });
+
+          btn.addEventListener('click', () => {
+            if (selectedStaffId === person.id) {
+              selectedStaffId = null;
+              selectedHintEl.classList.add('hidden');
+            } else {
+              selectedStaffId = person.id;
+              selectedHintEl.textContent = `Clique em um dia para escalar ${person.name}`;
+              selectedHintEl.classList.remove('hidden');
+            }
+            renderStaffDock();
+          });
+
+          staffDockEl.appendChild(btn);
+        });
+      }
+
+      function assignStaffToDay(dateKey, staffId) {
+        const person = staffList.find((s) => s.id === staffId);
+        if (!person) return;
+        if (!schedule[dateKey]) schedule[dateKey] = [];
+
+        const alreadyAssigned = schedule[dateKey].some((item) => item.staffId === staffId);
+        if (alreadyAssigned) {
+          showToast(`${person.name} já está escalado(a) neste dia`);
+          return;
+        }
+
+        const hours = Math.min(MAX_HOURS, Math.max(MIN_HOURS, parseInt(hoursPresetEl.value, 10) || 8));
+        schedule[dateKey].push({
+          staffId,
+          hours
+        });
+        saveState();
+        showToast(`${person.name} escalado(a) · ${hours}h`);
+        renderAll();
+      }
+
+      function adjustStaffHours(dateKey, staffId, delta) {
+        const entries = schedule[dateKey];
+        if (!entries) return;
+        const entry = entries.find((item) => item.staffId === staffId);
+        const person = staffList.find((s) => s.id === staffId);
+        if (!entry || !person) return;
+
+        const nextHours = Math.min(MAX_HOURS, Math.max(MIN_HOURS, entry.hours + delta));
+        if (nextHours === entry.hours) return;
+
+        entry.hours = nextHours;
+        saveState();
+        showToast(`${person.name}: ${nextHours}h neste dia`);
+        renderAll();
+      }
+
+      function incrementStaffHoursLoop(dateKey, staffId) {
+        const entries = schedule[dateKey];
+        if (!entries) return;
+        const entry = entries.find((item) => item.staffId === staffId);
+        const person = staffList.find((s) => s.id === staffId);
+        if (!entry || !person) return;
+
+        const nextHours = entry.hours >= MAX_HOURS ? MIN_HOURS : entry.hours + 1;
+        entry.hours = nextHours;
+        saveState();
+        showToast(`${person.name}: ${nextHours}h neste dia`);
+        renderAll();
+      }
+
+      function removeStaffFromDay(dateKey, staffId) {
+        if (!schedule[dateKey]) return;
+        schedule[dateKey] = schedule[dateKey].filter((item) => item.staffId !== staffId);
+        if (schedule[dateKey].length === 0) delete schedule[dateKey];
+        saveState();
+        renderAll();
+      }
+
+      function openReservationsModal(dateKey, dayNumber) {
+        editingResDateKey = dateKey;
+        document.getElementById('modal-res-title').textContent = `Reservas · ${pad2(dayNumber)}/${pad2(currentMonth + 1)}`;
+        resCountInput.value = reservations[dateKey] || 0;
+        resDialog.showModal();
+      }
+
+      function renderCalendar() {
+        monthLabelEl.textContent = `${MONTHS_PT[currentMonth]} ${currentYear}`;
+        calendarGridEl.innerHTML = '';
+
+        const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+        const totalCells = Math.ceil((firstDayOfMonth + daysInMonth) / 7) * 7;
+
+        let totalHours = 0;
+        let totalReservations = 0;
+        let coveredDays = 0;
+        let openDays = 0;
+
+        for (let i = 0; i < totalCells; i++) {
+          const dayOffset = i - firstDayOfMonth + 1;
+          const isCurrentMonth = dayOffset >= 1 && dayOffset <= daysInMonth;
+
+          const cell = document.createElement('div');
+
+          if (!isCurrentMonth) {
+            const outDay = dayOffset < 1 ? prevMonthDays + dayOffset : dayOffset - daysInMonth;
+            cell.className = 'rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-sm min-h-36 flex flex-col justify-between';
+            cell.innerHTML = `
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${pad2(outDay)}</span>
+            `;
+            calendarGridEl.appendChild(cell);
+            continue;
+          }
+
+          const dayOfWeek = i % 7;
+          const isWeekendPeak = dayOfWeek === 5 || dayOfWeek === 6;
+          const targetCount = isWeekendPeak ? 4 : 3;
+          const dateKey = getDateKey(currentYear, currentMonth, dayOffset);
+          const entries = schedule[dateKey] || [];
+          const resCount = reservations[dateKey] || 0;
+          const isToday = currentYear === 2026 && currentMonth === 11 && dayOffset === 16;
+
+          entries.forEach((e) => { totalHours += e.hours; });
+          totalReservations += resCount;
+
+          if (entries.length >= targetCount) {
+            coveredDays++;
+          } else {
+            openDays++;
+          }
+
+          const badgeColor = entries.length >= targetCount
+            ? 'text-dark-on-tertiary-container bg-dark-tertiary-container'
+            : 'text-dark-on-primary-container bg-dark-primary-container';
+
+          const todayRing = isToday
+            ? 'border-dark-primary ring-1 ring-dark-primary'
+            : 'border-dark-outline-variant hover:border-dark-primary';
+
+          cell.setAttribute('data-component-id', 'card-interactive-2');
+          cell.setAttribute('data-component-type', 'card');
+          cell.setAttribute('data-component-variant', 'interactive');
+          cell.setAttribute('data-date', dateKey);
+          cell.className = `rounded-md bg-dark-surface-container border p-gutter-sm min-h-36 flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change ${todayRing}`;
+
+          // Header da célula (Dia + Cobertura)
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-gutter-xs';
+          header.innerHTML = `
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-mono text-mono-sm tabular-nums ${isToday ? 'px-1.5 py-0.5 rounded bg-dark-surface-variant text-dark-primary' : 'text-dark-on-surface'}" data-design-text-token="mono-sm">${pad2(dayOffset)}</span>
+              ${isToday ? '<span class="text-label-md text-dark-primary" data-design-text-token="label-md">Hoje</span>' : ''}
+            </div>
+            <span class="px-1.5 py-0.5 rounded font-mono text-label-md tabular-nums ${badgeColor}" title="Escalados / Meta do dia" data-design-text-token="label-md">${entries.length}/${targetCount}</span>
+          `;
+          cell.appendChild(header);
+
+          // Botão de Reservas do Dia
+          const resBtn = document.createElement('button');
+          resBtn.type = 'button';
+          const hasHighRes = resCount >= 25;
+          const resStyle = resCount > 0
+            ? (hasHighRes
+              ? 'bg-dark-secondary-container text-dark-on-secondary-container border-dark-secondary'
+              : 'bg-dark-surface-container-high text-dark-on-surface border-dark-outline-variant')
+            : 'bg-dark-surface-container-low text-dark-on-surface-variant border-dark-outline-variant hover:border-dark-secondary';
+          resBtn.className = `w-full inline-flex items-center justify-between gap-gutter-xs px-gutter-xs py-1 rounded-sm border text-label-md font-label transition-colors duration-state-change ease-state-change ${resStyle}`;
+          resBtn.innerHTML = `
+            <span class="inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">table_bar</span>
+              <span data-design-text-token="label-md">${resCount > 0 ? `${resCount} reservas` : '+ Reservas'}</span>
+            </span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+          `;
+          resBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            openReservationsModal(dateKey, dayOffset);
+          });
+          cell.appendChild(resBtn);
+
+          // Lista de funcionários escalados no dia
+          const list = document.createElement('div');
+          list.className = 'flex flex-col gap-gutter-xs flex-1';
+
+          if (entries.length === 0) {
+            const emptyHint = document.createElement('div');
+            emptyHint.className = 'flex-1 flex items-center justify-center border border-dashed border-dark-outline-variant rounded-sm p-gutter-xs text-center';
+            emptyHint.innerHTML = `<span class="text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Arraste aqui</span>`;
+            list.appendChild(emptyHint);
+          } else {
+            entries.forEach((entry) => {
+              const person = staffList.find((s) => s.id === entry.staffId);
+              if (!person) return;
+
+              const isExtra = person.type === 'extra';
+              const pillBg = isExtra
+                ? 'bg-dark-surface-container-highest border-dark-secondary text-dark-on-surface'
+                : 'bg-dark-surface-container-low border-dark-outline-variant text-dark-on-surface';
+              const dotClass = isExtra ? 'bg-dark-secondary' : 'bg-dark-primary';
+
+              const chip = document.createElement('span');
+              chip.setAttribute('data-component-id', 'chip-input');
+              chip.setAttribute('data-component-type', 'chip');
+              chip.setAttribute('data-component-variant', 'input');
+              chip.className = `inline-flex items-center justify-between gap-gutter-xs px-gutter-xs py-1 rounded-sm border font-label text-label-md ${pillBg}`;
+              chip.innerHTML = `
+                <span class="inline-flex items-center gap-1 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full ${dotClass} shrink-0"></span>
+                  <span class="truncate" data-design-text-token="label-md">${person.name}</span>
+                </span>
+                <span class="inline-flex items-center gap-1 shrink-0">
+                  <span class="inline-flex items-center rounded bg-dark-surface-container-high font-mono text-body-sm tabular-nums">
+                    <button type="button" title="Diminuir 1 hora" aria-label="Diminuir 1 hora de ${person.name}" class="hours-dec-btn px-1 text-dark-on-surface-variant hover:text-dark-primary">-</button>
+                    <button type="button" title="Clique para somar +1h (1h a 24h)" aria-label="Aumentar 1 hora de ${person.name}" class="hours-cycle-btn px-0.5 text-dark-on-surface hover:text-dark-primary" data-design-text-token="body-sm">${entry.hours}h</button>
+                    <button type="button" title="Aumentar 1 hora" aria-label="Aumentar 1 hora de ${person.name}" class="hours-inc-btn px-1 text-dark-on-surface-variant hover:text-dark-primary">+</button>
+                  </span>
+                  <button type="button" aria-label="Remover ${person.name} do dia ${dayOffset}" class="remove-shift-btn inline-flex items-center justify-center rounded-full text-dark-on-surface-variant hover:text-dark-primary shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+                  </button>
+                </span>
+              `;
+
+              chip.querySelector('.hours-dec-btn').addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                adjustStaffHours(dateKey, person.id, -1);
+              });
+
+              chip.querySelector('.hours-cycle-btn').addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                incrementStaffHoursLoop(dateKey, person.id);
+              });
+
+              chip.querySelector('.hours-inc-btn').addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                adjustStaffHours(dateKey, person.id, 1);
+              });
+
+              chip.querySelector('.remove-shift-btn').addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                removeStaffFromDay(dateKey, person.id);
+              });
+
+              list.appendChild(chip);
+            });
+          }
+
+          cell.appendChild(list);
+
+          // Drag & Drop events
+          cell.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'copy';
+            cell.classList.add('drop-active');
+          });
+
+          cell.addEventListener('dragleave', () => {
+            cell.classList.remove('drop-active');
+          });
+
+          cell.addEventListener('drop', (e) => {
+            e.preventDefault();
+            cell.classList.remove('drop-active');
+            const staffId = e.dataTransfer.getData('text/plain');
+            if (staffId) assignStaffToDay(dateKey, staffId);
+          });
+
+          cell.addEventListener('click', () => {
+            if (selectedStaffId) {
+              assignStaffToDay(dateKey, selectedStaffId);
+            }
+          });
+
+          calendarGridEl.appendChild(cell);
+        }
+
+        // Atualiza rodapé de métricas
+        document.getElementById('stat-total-hours').textContent = `${totalHours}h`;
+        document.getElementById('stat-total-reservations').textContent = totalReservations;
+        document.getElementById('stat-covered-days').textContent = coveredDays;
+        document.getElementById('stat-open-days').textContent = openDays;
+      }
+
+      function renderAll() {
+        renderStaffDock();
+        renderCalendar();
+      }
+
+      // Sincroniza alterações entre múltiplas abas abertas
+      window.addEventListener('storage', (e) => {
+        if (!Object.values(STORAGE_KEYS).includes(e.key)) return;
+        staffList = loadArrayFromStorage(STORAGE_KEYS.staff, DEFAULT_STAFF_LIST);
+        schedule = loadObjectFromStorage(STORAGE_KEYS.schedule, DEFAULT_SCHEDULE);
+        reservations = loadObjectFromStorage(STORAGE_KEYS.reservations, DEFAULT_RESERVATIONS);
+        renderAll();
+      });
+
+      // Filtros do dock
+      document.querySelectorAll('.filter-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach((c) => {
+            const isActive = c === chip;
+            c.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            if (isActive) {
+              c.className = 'filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-inverse-surface text-dark-inverse-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change';
+            } else {
+              c.className = 'filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high';
+            }
+          });
+          renderStaffDock();
+        });
+      });
+
+      // Navegação de mês
+      document.getElementById('prev-month-btn').addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 0) {
+          currentMonth = 11;
+          currentYear--;
+        }
+        renderAll();
+      });
+
+      document.getElementById('next-month-btn').addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+          currentMonth = 0;
+          currentYear++;
+        }
+        renderAll();
+      });
+
+      // Replicar semana
+      document.getElementById('copy-week-btn').addEventListener('click', () => {
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        let copied = 0;
+        for (let d = 8; d <= daysInMonth; d++) {
+          const targetKey = getDateKey(currentYear, currentMonth, d);
+          const sourceKey = getDateKey(currentYear, currentMonth, d - 7);
+          if ((!schedule[targetKey] || schedule[targetKey].length === 0) && schedule[sourceKey] && schedule[sourceKey].length > 0) {
+            schedule[targetKey] = schedule[sourceKey].map((item) => ({ ...item }));
+            copied++;
+          }
+        }
+        if (copied > 0) {
+          saveState();
+        }
+        showToast(copied > 0 ? `Escala replicada para ${copied} dias` : 'Nenhum dia vazio para replicar');
+        renderAll();
+      });
+
+      // Modal Reservas
+      document.getElementById('close-res-btn').addEventListener('click', () => resDialog.close());
+      document.getElementById('cancel-res-btn').addEventListener('click', () => resDialog.close());
+      document.getElementById('res-minus-btn').addEventListener('click', () => {
+        const val = Math.max(0, (parseInt(resCountInput.value, 10) || 0) - 1);
+        resCountInput.value = val;
+      });
+      document.getElementById('res-plus-btn').addEventListener('click', () => {
+        const val = (parseInt(resCountInput.value, 10) || 0) + 1;
+        resCountInput.value = val;
+      });
+      document.querySelectorAll('.res-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          resCountInput.value = btn.getAttribute('data-res-preset');
+        });
+      });
+      document.getElementById('reservations-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!editingResDateKey) return;
+        const count = Math.max(0, parseInt(resCountInput.value, 10) || 0);
+        if (count === 0) {
+          delete reservations[editingResDateKey];
+        } else {
+          reservations[editingResDateKey] = count;
+        }
+        saveState();
+        resDialog.close();
+        showToast(`Reservas atualizadas: ${count}`);
+        renderAll();
+      });
+
+      // Modal Novo Funcionário
+      const addDialog = document.getElementById('add-staff-dialog');
+      document.getElementById('open-add-staff-btn').addEventListener('click', () => addDialog.showModal());
+      document.getElementById('close-add-staff-btn').addEventListener('click', () => addDialog.close());
+      document.getElementById('cancel-add-staff-btn').addEventListener('click', () => addDialog.close());
+
+      document.getElementById('add-staff-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('staff-name-input');
+        const roleInput = document.getElementById('staff-role-input');
+        const typeInput = document.getElementById('staff-type-input');
+        const name = nameInput.value.trim();
+        if (!name) return;
+
+        staffList.unshift({
+          id: 's' + Date.now(),
+          name,
+          role: roleInput.value,
+          type: typeInput.value
+        });
+        saveState();
+        nameInput.value = '';
+        addDialog.close();
+        showToast(`${name} adicionado(a) à equipe`);
+        renderStaffDock();
+      });
+
+      // Exportar Backup (.json)
+      document.getElementById('export-backup-btn').addEventListener('click', () => {
+        const now = new Date();
+        const dateStamp = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+        const payload = {
+          app: 'TurnoBar',
+          version: 1,
+          exportedAt: now.toISOString(),
+          data: {
+            staff: staffList,
+            schedule,
+            reservations,
+            hoursPreset: hoursPresetEl.value
+          }
+        };
+
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `turnobar-backup-${dateStamp}.json`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup exportado com sucesso');
+      });
+
+      // Importar Backup (.json)
+      const importInput = document.getElementById('import-backup-input');
+      document.getElementById('import-backup-btn').addEventListener('click', () => {
+        importInput.value = '';
+        importInput.click();
+      });
+
+      importInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          try {
+            const parsed = JSON.parse(event.target.result);
+            const source = isPlainObject(parsed) && isPlainObject(parsed.data) ? parsed.data : parsed;
+
+            if (!isPlainObject(source) || !Array.isArray(source.staff) || !isPlainObject(source.schedule) || !isPlainObject(source.reservations)) {
+              showToast('Arquivo de backup inválido');
+              return;
+            }
+
+            const validStaff = source.staff.every(
+              (item) => isPlainObject(item) && typeof item.id === 'string' && typeof item.name === 'string'
+            );
+            if (!validStaff) {
+              showToast('Estrutura de funcionários inválida');
+              return;
+            }
+
+            staffList = cloneData(source.staff);
+            schedule = cloneData(source.schedule);
+            reservations = cloneData(source.reservations);
+
+            if (source.hoursPreset && Array.from(hoursPresetEl.options).some((opt) => opt.value === String(source.hoursPreset))) {
+              hoursPresetEl.value = String(source.hoursPreset);
+              try {
+                localStorage.setItem(STORAGE_KEYS.hoursPreset, hoursPresetEl.value);
+              } catch (err) {
+                console.warn('Erro ao salvar preferência de horas:', err);
+              }
+            }
+
+            selectedStaffId = null;
+            selectedHintEl.classList.add('hidden');
+            saveState();
+            renderAll();
+            showToast('Backup restaurado com sucesso');
+          } catch (err) {
+            console.warn('Erro ao importar backup:', err);
+            showToast('Não foi possível ler o arquivo');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Modal Limpar Mês
+      const clearDialog = document.getElementById('clear-month-dialog');
+      document.getElementById('clear-month-btn').addEventListener('click', () => clearDialog.showModal());
+      document.getElementById('cancel-clear-btn').addEventListener('click', () => clearDialog.close());
+      document.getElementById('confirm-clear-btn').addEventListener('click', () => {
+        const prefix = `${currentYear}-${pad2(currentMonth + 1)}-`;
+        Object.keys(schedule).forEach((key) => {
+          if (key.startsWith(prefix)) delete schedule[key];
+        });
+        saveState();
+        clearDialog.close();
+        showToast('Escala do mês limpa');
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal="" aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
