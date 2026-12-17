@@ -434,6 +434,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </form>
   </dialog>
 
+  <!-- Modal Alerta: Remover Funcionário -->
+  <dialog id="delete-staff-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="modal-delete-staff-title" aria-describedby="modal-delete-staff-body" class="rounded-lg bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant p-gutter-lg shadow-xl max-w-sm w-full">
+    <header class="mb-gutter-sm">
+      <h2 id="modal-delete-staff-title" class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Remover funcionário?</h2>
+    </header>
+    <div id="modal-delete-staff-body" class="mb-gutter-lg">
+      <p id="delete-staff-message" class="text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Essa pessoa será removida da equipe.</p>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm">
+      <button id="cancel-delete-staff-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-high">
+        <span data-design-text-token="label-lg">Cancelar</span>
+      </button>
+      <button id="confirm-delete-staff-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-dark-error text-dark-on-error font-label text-label-lg hover:opacity-90">
+        <span data-design-text-token="label-lg">Remover</span>
+      </button>
+    </footer>
+  </dialog>
+
   <!-- Modal Alerta: Limpar Mês -->
   <dialog id="clear-month-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="modal-clear-title" aria-describedby="modal-clear-body" class="rounded-lg bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant p-gutter-lg shadow-xl max-w-sm w-full">
     <header class="mb-gutter-sm">
@@ -563,6 +581,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return JSON.parse(JSON.stringify(data));
       }
 
+      function escapeHtml(text) {
+        return String(text)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function isPlainObject(value) {
         return value !== null && typeof value === 'object' && !Array.isArray(value);
       }
@@ -605,6 +632,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       let currentMonth = 11; // 0-indexed: 11 = Dezembro
       let activeFilter = 'todos';
       let selectedStaffId = null;
+      let pendingDeleteStaffId = null;
       let editingResDateKey = null;
 
       let staffList = loadArrayFromStorage(STORAGE_KEYS.staff, DEFAULT_STAFF_LIST);
@@ -623,6 +651,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const toastMsgEl = document.getElementById('toast-message');
       const resDialog = document.getElementById('reservations-dialog');
       const resCountInput = document.getElementById('res-count-input');
+      const deleteStaffDialog = document.getElementById('delete-staff-dialog');
+      const deleteStaffMsgEl = document.getElementById('delete-staff-message');
       let toastTimer = null;
 
       // Restaura e salva a preferência padrão de horas
@@ -673,6 +703,67 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return hours;
       }
 
+      function clearSelectedStaff() {
+        selectedStaffId = null;
+        selectedHintEl.classList.add('hidden');
+      }
+
+      function openDeleteStaffDialog(staffId) {
+        const person = staffList.find((s) => s.id === staffId);
+        if (!person) return;
+
+        let shiftCount = 0;
+        Object.keys(schedule).forEach((dateKey) => {
+          shiftCount += schedule[dateKey].filter((item) => item.staffId === staffId).length;
+        });
+
+        pendingDeleteStaffId = staffId;
+        if (shiftCount === 0) {
+          deleteStaffMsgEl.textContent = `Tem certeza que deseja remover ${person.name} da equipe?`;
+        } else if (shiftCount === 1) {
+          deleteStaffMsgEl.textContent = `Tem certeza que deseja remover ${person.name} da equipe? O 1 turno alocado para essa pessoa também será removido da escala.`;
+        } else {
+          deleteStaffMsgEl.textContent = `Tem certeza que deseja remover ${person.name} da equipe? Os ${shiftCount} turnos alocados para essa pessoa também serão removidos da escala.`;
+        }
+
+        deleteStaffDialog.showModal();
+      }
+
+      function removeStaffMember(staffId) {
+        const person = staffList.find((s) => s.id === staffId);
+        if (!person) return;
+
+        staffList = staffList.filter((s) => s.id !== staffId);
+
+        Object.keys(schedule).forEach((dateKey) => {
+          const remaining = schedule[dateKey].filter((item) => item.staffId !== staffId);
+          if (remaining.length === 0) {
+            delete schedule[dateKey];
+          } else {
+            schedule[dateKey] = remaining;
+          }
+        });
+
+        if (selectedStaffId === staffId) {
+          clearSelectedStaff();
+        }
+
+        saveState();
+        renderAll();
+        showToast(`${person.name} removido(a) da equipe`);
+      }
+
+      function toggleSelectStaff(person) {
+        if (selectedStaffId === person.id) {
+          clearSelectedStaff();
+        } else {
+          selectedStaffId = person.id;
+          selectedHintEl.textContent = `Clique em um dia para escalar ${person.name}`;
+          selectedHintEl.classList.remove('hidden');
+        }
+        renderStaffDock();
+      }
+
       function renderStaffDock() {
         staffDockEl.innerHTML = '';
         const filtered = staffList.filter((s) => {
@@ -682,6 +773,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return s.role === activeFilter;
         });
 
+        if (filtered.length === 0) {
+          const emptyEl = document.createElement('p');
+          emptyEl.className = 'text-body-sm text-dark-on-surface-variant py-gutter-xs';
+          emptyEl.textContent = 'Nenhum funcionário encontrado neste filtro.';
+          staffDockEl.appendChild(emptyEl);
+          return;
+        }
+
         filtered.forEach((person) => {
           const totalHours = getMonthlyStaffHours(person.id);
           const isSelected = selectedStaffId === person.id;
@@ -689,42 +788,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const borderStyle = isSelected
             ? 'border-dark-primary bg-dark-surface-container-high ring-2 ring-dark-primary'
             : 'border-dark-outline-variant bg-dark-surface-container hover:border-dark-primary hover:bg-dark-surface-container-high';
+          const safeName = escapeHtml(person.name);
+          const safeRole = escapeHtml(person.role);
 
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.draggable = true;
-          btn.setAttribute('data-component-id', 'chip-action');
-          btn.setAttribute('data-component-type', 'chip');
-          btn.setAttribute('data-component-variant', 'action');
-          btn.setAttribute('data-staff-id', person.id);
-          btn.className = `inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full border shadow-sm cursor-grab active:cursor-grabbing font-label text-label-md text-dark-on-surface transition-colors duration-state-change ease-state-change ${borderStyle}`;
+          const chip = document.createElement('div');
+          chip.setAttribute('role', 'button');
+          chip.setAttribute('tabindex', '0');
+          chip.draggable = true;
+          chip.setAttribute('data-component-id', 'chip-action');
+          chip.setAttribute('data-component-type', 'chip');
+          chip.setAttribute('data-component-variant', 'action');
+          chip.setAttribute('data-staff-id', person.id);
+          chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          chip.className = `inline-flex items-center gap-gutter-sm pl-gutter-md pr-gutter-xs py-gutter-xs rounded-full border shadow-sm cursor-grab active:cursor-grabbing font-label text-label-md text-dark-on-surface transition-colors duration-state-change ease-state-change ${borderStyle}`;
 
-          btn.innerHTML = `
+          chip.innerHTML = `
             <span class="material-symbols-outlined text-body-md text-dark-on-surface-variant" aria-hidden="true">drag_indicator</span>
             <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
-            <span data-design-text-token="label-md">${person.name}</span>
-            <span class="px-gutter-xs py-0.5 rounded-full bg-dark-surface-container-highest text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">${person.role}</span>
+            <span data-design-text-token="label-md">${safeName}</span>
+            <span class="px-gutter-xs py-0.5 rounded-full bg-dark-surface-container-highest text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">${safeRole}</span>
             <span class="font-mono text-label-md text-dark-on-surface-variant tabular-nums" title="Total de horas no mês">${totalHours}h</span>
+            <button type="button" draggable="false" title="Remover ${safeName} da equipe" aria-label="Remover ${safeName} da equipe" class="delete-staff-btn inline-flex items-center justify-center w-6 h-6 rounded-full text-dark-on-surface-variant hover:bg-dark-error-container hover:text-dark-on-error-container transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+            </button>
           `;
 
-          btn.addEventListener('dragstart', (e) => {
+          chip.addEventListener('dragstart', (e) => {
             e.dataTransfer.setData('text/plain', person.id);
             e.dataTransfer.effectAllowed = 'copy';
           });
 
-          btn.addEventListener('click', () => {
-            if (selectedStaffId === person.id) {
-              selectedStaffId = null;
-              selectedHintEl.classList.add('hidden');
-            } else {
-              selectedStaffId = person.id;
-              selectedHintEl.textContent = `Clique em um dia para escalar ${person.name}`;
-              selectedHintEl.classList.remove('hidden');
-            }
-            renderStaffDock();
+          chip.addEventListener('click', () => {
+            toggleSelectStaff(person);
           });
 
-          staffDockEl.appendChild(btn);
+          chip.addEventListener('keydown', (e) => {
+            if (e.target === chip && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault();
+              toggleSelectStaff(person);
+            }
+          });
+
+          const deleteBtn = chip.querySelector('.delete-staff-btn');
+          deleteBtn.addEventListener('dragstart', (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+          });
+          deleteBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            openDeleteStaffDialog(person.id);
+          });
+
+          staffDockEl.appendChild(chip);
         });
       }
 
@@ -828,20 +943,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const isWeekendPeak = dayOfWeek === 5 || dayOfWeek === 6;
           const targetCount = isWeekendPeak ? 4 : 3;
           const dateKey = getDateKey(currentYear, currentMonth, dayOffset);
-          const entries = schedule[dateKey] || [];
+          const validEntries = (schedule[dateKey] || []).filter((entry) =>
+            staffList.some((s) => s.id === entry.staffId)
+          );
           const resCount = reservations[dateKey] || 0;
           const isToday = currentYear === 2026 && currentMonth === 11 && dayOffset === 16;
 
-          entries.forEach((e) => { totalHours += e.hours; });
+          validEntries.forEach((e) => { totalHours += e.hours; });
           totalReservations += resCount;
 
-          if (entries.length >= targetCount) {
+          if (validEntries.length >= targetCount) {
             coveredDays++;
           } else {
             openDays++;
           }
 
-          const badgeColor = entries.length >= targetCount
+          const badgeColor = validEntries.length >= targetCount
             ? 'text-dark-on-tertiary-container bg-dark-tertiary-container'
             : 'text-dark-on-primary-container bg-dark-primary-container';
 
@@ -863,7 +980,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-mono text-mono-sm tabular-nums ${isToday ? 'px-1.5 py-0.5 rounded bg-dark-surface-variant text-dark-primary' : 'text-dark-on-surface'}" data-design-text-token="mono-sm">${pad2(dayOffset)}</span>
               ${isToday ? '<span class="text-label-md text-dark-primary" data-design-text-token="label-md">Hoje</span>' : ''}
             </div>
-            <span class="px-1.5 py-0.5 rounded font-mono text-label-md tabular-nums ${badgeColor}" title="Escalados / Meta do dia" data-design-text-token="label-md">${entries.length}/${targetCount}</span>
+            <span class="px-1.5 py-0.5 rounded font-mono text-label-md tabular-nums ${badgeColor}" title="Escalados / Meta do dia" data-design-text-token="label-md">${validEntries.length}/${targetCount}</span>
           `;
           cell.appendChild(header);
 
@@ -894,13 +1011,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const list = document.createElement('div');
           list.className = 'flex flex-col gap-gutter-xs flex-1';
 
-          if (entries.length === 0) {
+          if (validEntries.length === 0) {
             const emptyHint = document.createElement('div');
             emptyHint.className = 'flex-1 flex items-center justify-center border border-dashed border-dark-outline-variant rounded-sm p-gutter-xs text-center';
             emptyHint.innerHTML = `<span class="text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Arraste aqui</span>`;
             list.appendChild(emptyHint);
           } else {
-            entries.forEach((entry) => {
+            validEntries.forEach((entry) => {
               const person = staffList.find((s) => s.id === entry.staffId);
               if (!person) return;
 
@@ -909,6 +1026,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 ? 'bg-dark-surface-container-highest border-dark-secondary text-dark-on-surface'
                 : 'bg-dark-surface-container-low border-dark-outline-variant text-dark-on-surface';
               const dotClass = isExtra ? 'bg-dark-secondary' : 'bg-dark-primary';
+              const safeName = escapeHtml(person.name);
 
               const chip = document.createElement('span');
               chip.setAttribute('data-component-id', 'chip-input');
@@ -918,15 +1036,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               chip.innerHTML = `
                 <span class="inline-flex items-center gap-1 min-w-0">
                   <span class="w-1.5 h-1.5 rounded-full ${dotClass} shrink-0"></span>
-                  <span class="truncate" data-design-text-token="label-md">${person.name}</span>
+                  <span class="truncate" data-design-text-token="label-md">${safeName}</span>
                 </span>
                 <span class="inline-flex items-center gap-1 shrink-0">
                   <span class="inline-flex items-center rounded bg-dark-surface-container-high font-mono text-body-sm tabular-nums">
-                    <button type="button" title="Diminuir 1 hora" aria-label="Diminuir 1 hora de ${person.name}" class="hours-dec-btn px-1 text-dark-on-surface-variant hover:text-dark-primary">-</button>
-                    <button type="button" title="Clique para somar +1h (1h a 24h)" aria-label="Aumentar 1 hora de ${person.name}" class="hours-cycle-btn px-0.5 text-dark-on-surface hover:text-dark-primary" data-design-text-token="body-sm">${entry.hours}h</button>
-                    <button type="button" title="Aumentar 1 hora" aria-label="Aumentar 1 hora de ${person.name}" class="hours-inc-btn px-1 text-dark-on-surface-variant hover:text-dark-primary">+</button>
+                    <button type="button" title="Diminuir 1 hora" aria-label="Diminuir 1 hora de ${safeName}" class="hours-dec-btn px-1 text-dark-on-surface-variant hover:text-dark-primary">-</button>
+                    <button type="button" title="Clique para somar +1h (1h a 24h)" aria-label="Aumentar 1 hora de ${safeName}" class="hours-cycle-btn px-0.5 text-dark-on-surface hover:text-dark-primary" data-design-text-token="body-sm">${entry.hours}h</button>
+                    <button type="button" title="Aumentar 1 hora" aria-label="Aumentar 1 hora de ${safeName}" class="hours-inc-btn px-1 text-dark-on-surface-variant hover:text-dark-primary">+</button>
                   </span>
-                  <button type="button" aria-label="Remover ${person.name} do dia ${dayOffset}" class="remove-shift-btn inline-flex items-center justify-center rounded-full text-dark-on-surface-variant hover:text-dark-primary shrink-0">
+                  <button type="button" aria-label="Remover ${safeName} do dia ${dayOffset}" class="remove-shift-btn inline-flex items-center justify-center rounded-full text-dark-on-surface-variant hover:text-dark-primary shrink-0">
                     <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
                   </button>
                 </span>
@@ -1003,6 +1121,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         staffList = loadArrayFromStorage(STORAGE_KEYS.staff, DEFAULT_STAFF_LIST);
         schedule = loadObjectFromStorage(STORAGE_KEYS.schedule, DEFAULT_SCHEDULE);
         reservations = loadObjectFromStorage(STORAGE_KEYS.reservations, DEFAULT_RESERVATIONS);
+        if (selectedStaffId && !staffList.some((s) => s.id === selectedStaffId)) {
+          clearSelectedStaff();
+        }
         renderAll();
       });
 
@@ -1119,6 +1240,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         renderStaffDock();
       });
 
+      // Modal Remover Funcionário
+      document.getElementById('cancel-delete-staff-btn').addEventListener('click', () => {
+        pendingDeleteStaffId = null;
+        deleteStaffDialog.close();
+      });
+      document.getElementById('confirm-delete-staff-btn').addEventListener('click', () => {
+        const idToRemove = pendingDeleteStaffId;
+        pendingDeleteStaffId = null;
+        deleteStaffDialog.close();
+        if (idToRemove) {
+          removeStaffMember(idToRemove);
+        }
+      });
+      deleteStaffDialog.addEventListener('close', () => {
+        pendingDeleteStaffId = null;
+      });
+
       // Exportar Backup (.json)
       document.getElementById('export-backup-btn').addEventListener('click', () => {
         const now = new Date();
@@ -1190,8 +1328,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               }
             }
 
-            selectedStaffId = null;
-            selectedHintEl.classList.add('hidden');
+            pendingDeleteStaffId = null;
+            clearSelectedStaff();
             saveState();
             renderAll();
             showToast('Backup restaurado com sucesso');
